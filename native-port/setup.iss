@@ -1,7 +1,7 @@
 [Setup]
 AppId=NovaCord.Native.Test
 AppName=Voxcord
-AppVersion=0.7.3
+AppVersion=0.8.0
 DefaultDirName={localappdata}\Programs\Voxcord
 DefaultGroupName=Voxcord
 UsePreviousGroup=no
