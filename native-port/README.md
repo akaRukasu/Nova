@@ -1,13 +1,21 @@
-# Voxcord 0.8.0 — native Rust client
+# Voxcord 0.9.0 — native Rust client
 
 Voxcord uses Rust and Slint for the complete desktop interface. It does not embed Discord's website, Electron or WebView2. The engine is a GPL-3.0-or-later fork of [Yapfast](https://github.com/yapfast/yapfast), pinned to `28174c7227e9b5a7a7dd222378086e88a62cbdb1`; `yapfast.patch` contains the complete changes, including branding and the Windows icon. Every build distributes the patched source and dependency notices alongside the portable executable.
+
+## New in 0.9.0
+
+- **Every server's soundboard sounds are listed**, in a call and out of one, where a click plays them for you alone. Discord only plays another server's sounds in a call with Nitro, so those have a lock, as in its own client; they can still be previewed.
+- **The phone remote is in the app.** The soundboard panel's Phone tab turns it on and shows the QR code. No browser opens on the PC, and nothing listens on the network while the remote is off.
+- **Global shortcuts are in the app too**, in the Shortcuts tab. Keys are recorded by the keyboard's layout, so AZERTY letters are right.
+- **A better camera.** Calls send 720p at 2.5 Mbit/s instead of 1.5, with an economical choice for slow connections. The picture can be improved automatically (light in dark rooms, grain, sharpness) or by hand, and the preview shows the result. It costs about 2 ms a frame while filming, and nothing when off.
+- **A better microphone.** Four voice tones, and a seven-second check that names what is wrong (nothing heard, clipping, quiet, noisy, or a sensitivity that cuts the voice) and offers to fix what settings can.
 
 ## New in 0.8.0
 
 - **A new look.** The window is lit by a soft aurora in the theme's own accent, with the channel list, the account dock and the conversation as rounded glass panels over it. Call tiles glow in each person's colour, speaking rings ripple, and the call controls float in one capsule. The layout stays the one Discord users know: servers, channels, chat, members, voice. Every built-in and custom theme gets the new look; on Windows 11 the title bar follows the theme.
 - **Cameras the right way up.** Phones say in each packet how they are held, and the client ignored it. Portrait cameras now show in portrait, and upside-down ones are turned upright. Checked against a simulated Discord call with cameras turned a quarter and a half turn, not yet with a real phone.
 - **Hear your own microphone during a call.** The ear button in the voice dock, or Voice & Video, plays back either exactly what the others receive or the raw microphone, to tell a bad microphone from bad processing.
-- **One soundboard panel inside the app.** Discord's sounds, your own and Myinstants are three tabs of the same panel, opened from the dock, the call controls or the server rail. Importing, favorites, search, both volumes and stop no longer need the browser, which remains only for pairing a phone and recording shortcuts.
+- **One soundboard panel inside the app.** Discord's sounds, your own and Myinstants are three tabs of the same panel, opened from the dock, the call controls or the server rail. Importing, favorites, search, both volumes and stop no longer need the browser.
 - **Screen sharing that rests when it can.** A picture that has not changed is no longer converted, scaled and encoded again, a stream nobody watches slows down until a viewer arrives, and your own preview is capped at 15 fps. Motion still goes out at the chosen frame rate at once. Connection details say when the picture is still or nobody is watching.
 - **Voxcord extensions as cards** in Settings, lit while they're on.
 
@@ -20,7 +28,7 @@ Voxcord uses Rust and Slint for the complete desktop interface. It does not embe
 - Test the selected camera and microphone in Voice & Video. Camera preview tries three capture formats without blocking the window. The microphone test plays the input back in real time on the selected output until stopped, during a call too.
 - In Discord calls, direct microphone mode is the default. Voice activity opens the microphone on the first block that crosses the sensitivity threshold. Push-to-talk is also available. Direct mode bypasses Voxcord's echo cancellation, denoising, automatic gain and leveling. Windows raw capture is requested when the device supports it.
 - Hover over a server to see the participants in its visible voice rooms, using the Discord voice states that Voxcord already has. Names and video or stream indicators update as voice states arrive.
-- Import sounds, find clips on Myinstants and play them into the current Discord call from the soundboard panel. "Phone and shortcuts" opens the remote page in the default browser: enable the remote there and scan its QR code to use a phone on the same network. Ctrl+Alt+N opens that page by default. Global shortcuts can be captured and assigned to camera, mute, deafen, voice input mode, streamer mode, settings, leave call, stop sounds and individual clips. Voice actions also work when the main window has been released to the system tray.
+- Import sounds, find clips on Myinstants and play them into the current Discord call from the soundboard panel. Its Phone tab turns the remote on and shows a QR code to scan with a phone on the same network. Ctrl+Alt+N opens the panel by default. The Shortcuts tab records global shortcuts for camera, mute, deafen, voice input mode, streamer mode, settings, leave call, stop sounds and individual clips. Voice actions also work when the main window has been released to the system tray.
 
 - Replace the speech-bubble face with a segmented V signal mark. A dark violet app tile and lavender mark identify the Windows executable and installer; a monochrome version is used in the UI, with a separate lower-right unread badge in the tray. The ICO contains 16, 20, 24, 32, 40, 48, 64, 128 and 256 px images.
 
